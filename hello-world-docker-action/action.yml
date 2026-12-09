@@ -1,0 +1,15 @@
+name: 'Hello World'                # Action name
+description: 'Greet someone and record the time'
+inputs:
+  who-to-greet:                    # id of the input
+    description: 'Who to greet'
+    required: true
+    default: 'World'
+outputs:
+  time:                            # id of the output
+    description: 'The time we greeted you'
+runs:
+  using: 'docker'                  # this is a Docker action
+  image: 'Dockerfile'              # build the image from this file
+  args:
+    - ${{ inputs.who-to-greet }}   # passed as $1 to entrypoint.sh
