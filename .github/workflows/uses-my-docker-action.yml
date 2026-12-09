@@ -9,7 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     name: A job to say hello
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
       - name: Hello world action step
         id: hello
@@ -21,3 +22,9 @@ jobs:
         run: echo "The time was $GREETING_TIME"
         env:
           GREETING_TIME: ${{ steps.hello.outputs.time }}
+
+      - name: Upload workspace
+        uses: actions/upload-artifact@v7
+        with:
+          name: workspace_artifacts
+          path: ${{ github.workspace }}   # mounted in the container as /github/workspace
