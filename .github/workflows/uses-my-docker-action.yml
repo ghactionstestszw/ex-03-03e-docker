@@ -14,7 +14,7 @@ jobs:
 
       - name: Hello world action step
         id: hello
-        uses: ./hello-world-docker-action
+        uses: ghactionstestszw/ex-03-03e-docker/hello-world-docker-action@v1
         with:
           who-to-greet: 'Mona the Octocat'
 

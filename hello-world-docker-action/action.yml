@@ -11,5 +11,7 @@ outputs:
 runs:
   using: 'docker'                  # this is a Docker action
   image: 'Dockerfile'              # build the image from this file
+  pre-entrypoint: '/setup.sh'
+  post-entrypoint: '/cleanup.sh'
   args:
     - ${{ inputs.who-to-greet }}   # passed as $1 to entrypoint.sh

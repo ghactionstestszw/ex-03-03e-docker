@@ -3,6 +3,8 @@ FROM alpine:3.25
 
 # Copies your code file from your action repository to the filesystem path `/` of the container
 COPY entrypoint.sh /entrypoint.sh
+COPY setup.sh /setup.sh
+COPY cleanup.sh /cleanup.sh
 
 # Code file to execute when the docker container starts up (`entrypoint.sh`)
 ENTRYPOINT ["/entrypoint.sh"]
